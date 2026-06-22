@@ -4,11 +4,13 @@
   gap: 0.5rem;
   margin: 0px 0px 1rem 0px;
 }
+
 .label {
   font-size: 0.9rem;
   font-weight: 500;
   color: #333;
 }
+
 .input {
   padding: 0.5rem;
   border: 1px solid #ccc;
@@ -16,6 +18,17 @@
   font-size: 1rem;
   outline: none;
 }
+
 .input:focus {
   border-color: #007bff;
+}
+
+.inputError {
+  border: 1px solid red;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
 }
