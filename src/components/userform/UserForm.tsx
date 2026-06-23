@@ -2,16 +2,26 @@ import React from "react";
 import InputField from "../inputfield/InputField";
 import styles from "./UserForm.module.css";
 
-const UserForm = () => {
-  const [formData, setFormData] = React.useState({
+interface FormData {
+  username: string;
+  email: string;
+}
+
+interface FormErrors {
+  username?: string;
+  email?: string;
+}
+
+const UserForm: React.FC = () => {
+  const [formData, setFormData] = React.useState<FormData>({
     username: "",
     email: "",
   });
 
-  const [errors, setErrors] = React.useState({});
+  const [errors, setErrors] = React.useState<FormErrors>({});
 
-  const validateForm = () => {
-    const newErrors = {};
+  const validateForm = (): FormErrors => {
+    const newErrors: FormErrors = {};
 
     if (!formData.username.trim()) {
       newErrors.username = "Username is required";
@@ -26,7 +36,7 @@ const UserForm = () => {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const validationErrors = validateForm();
@@ -41,7 +51,7 @@ const UserForm = () => {
     console.log("Form Submitted", formData);
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
     setFormData((prevData) => ({

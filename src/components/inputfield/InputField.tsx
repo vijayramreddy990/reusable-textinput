@@ -1,7 +1,17 @@
 import React from "react";
 import styles from "./InputField.module.css";
 
-const InputField = ({
+interface InputFieldProps {
+  label: string;
+  placeHolder: string;
+  type: string;
+  name: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  error?: string;
+}
+
+const InputField: React.FC<InputFieldProps> = ({
   label,
   placeHolder,
   type,
